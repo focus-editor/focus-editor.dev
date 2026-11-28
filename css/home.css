@@ -1,16 +1,3 @@
-body {
-    background-color: #18262FFF;
-}
-
-a {
-    color: #33CCCCAA;
-    text-decoration: none;
-}
-
-::selection {
-    background: #1C4449FF;
-}
-
 .beta-label {
     font-size: 18px;
     position: relative;

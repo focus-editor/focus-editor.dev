@@ -62,7 +62,7 @@ sections:
                             </li>
                         </ul>
                     </p>
-                    <p class="text-secondary">
+                    <p class="text-body-secondary">
                         NOTE: The base editor is not designed to be extensible in the same way Vim or Emacs are. Plugin support is not planned.
                         Any customization that is not found in the config file must be done by modifying the source code.
                         This is the tradeoff we are making to keep the upstream project as simple as possible,
@@ -123,7 +123,7 @@ copy_whole_line_without_selection:      true
                         A project can override any settings that are present in the global config file.
                         Projects can specify one or more directories to add to the active workspace.
                     </p>
-                    <p class="text-secondary">
+                    <p class="text-body-secondary">
                         NOTE: when overriding settings with you project config bear in mind that some of the settings, such as workspace dirs, build commands etc. will completely replace
                         the global settings, while other options (such as keymaps or the options in the <code>[[settings]]</code> block) will be merged with the global ones, allowing you
                         to only replace a few and leave the rest intact.
@@ -143,7 +143,7 @@ copy_whole_line_without_selection:      true
                         When you switch to a project, Focus scans the configured workspace directories and loads all text files.
                         Commands such as <code>Search In Workspace</code> will operate over all loaded files.
                     </p>
-                    <p class="text-secondary">
+                    <p class="text-body-secondary">
                         NOTE: when you switch to project or modify the list of workspace dirs in any way, the existing workspace will be removed and a new one will be scanned.
                     </p>
                     <p>
@@ -157,7 +157,7 @@ copy_whole_line_without_selection:      true
                     <p>
                         When a project is opened by any means it is remembered and can be then switched to using the Switch To Project command.
                     </p>
-                    <p class="text-secondary">
+                    <p class="text-body-secondary">
                         Hint: if you want to load last project on startup, set <code>load_most_recent_project_on_start</code> to <code>true</code> in the config.
                     </p>
                     <br />
