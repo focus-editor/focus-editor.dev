@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html{% if page.theme %} data-bs-theme="{{ page.theme }}"{% endif %}>
+    <head>
+        <title>Focus Editor</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+        <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="css/style.css">
+        {% if page.stylesheet -%}
+        <link rel="stylesheet" href="{{ page.stylesheet }}">
+        {% endif -%}
+    </head>
+    <body>
+        <header class="d-flex justify-content-center py-2">
+            <ul class="nav nav-pills">
+                <li class="nav-item"><a href="{% if page.home_link %}{{ page.home_link }}{% else %}index.html{% endif %}" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="docs.html" class="nav-link">Documentation</a></li>
+            </ul>
+        </header>
+{{ content }}
+    </body>
+</html>

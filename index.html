@@ -1,35 +1,13 @@
-<!DOCTYPE html>
-<html data-bs-theme="dark">
-    <head>
-        <title>Focus Editor</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-        <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css">
-        <link rel="stylesheet" href="css/style.css">
-        <style>
-            body {
-                background-color: #18262FFF;
-            }
-            a {
-                color: #33CCCCAA;
-                text-decoration: none;
-            }
-            ::selection {
-                background: #1C4449FF;
-            }
-        </style>
-    </head>
-    <body>
-        <header class="d-flex justify-content-center py-2">
-            <ul class="nav nav-pills">
-                <li class="nav-item"><a href="" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="docs.html" class="nav-link">Documentation</a></li>
-            </ul>
-        </header>
+---
+layout: default
+theme: dark
+stylesheet: css/home.css
+home_link: ""
+---
         <div class="container-lg px-4 py-5">
             <div class="row flex-lg align-items-center g-5 py-5">
                 <div class="col-lg-6">
-                    <h1 class="display-1">Focus Editor<sup style="font-size: 18px; position: relative; top: -40px; color: #79919d;"> beta</sup></h1>
+                    <h1 class="display-1">Focus Editor<sup class="beta-label"> beta</sup></h1>
                     <br />
                     <p class="lead">A simple editor whose goal is to stand out of your way and let you do work.</p>
                     <p class="lead">It's designed for people who value simplicity, are sensitive to input latency, and do not require heavy language support in their editor.</p>
@@ -45,26 +23,15 @@
                     <p>Available for Windows, MacOS, and Linux</p>
                     <p><a href="https://discord.gg/eSXquAzTmW">Official Discord server</a></p>
                     <hr />
-                    <a href="https://ileonte.dev/focus-builds/">Nightly Builds</a> <span style="color: #79919d;">- built every 4 hours from the main branch</span>
+                    <a href="https://ileonte.dev/focus-builds/">Nightly Builds</a> <span class="home-muted">- built every 4 hours from the main branch</span>
                 </div>
                 <div class="col-10 col-sm-8 col-lg-6">
-                    <img src="images/focus.png" class="d-block mx-lg-auto img-fluid shadow-lg" alt="Focus Editor Screenshot"
-                        width="700" height="500" loading="lazy">
+                    {% include screenshot.html src="images/focus.png" %}
                 </div>
             </div>
         </div>
         <div class="b-divider"></div>
-        <div id="about" class="container-lg px-4 py-5">
-            <div class="row flex-lg align-items-center g-5 py-5">
-                <div class="col-10 col-sm-8 col-lg-6">
-                    <a href="images/focus1.gif">
-                        <img src="images/focus1.gif" class="d-block mx-lg-auto img-fluid shadow-lg"
-                        alt="Focus Editor Screenshot" width="700" height="500" loading="lazy">
-                    </a>
-                </div>
-                <div class="col-lg-6">
-                    <h1 class="display-6">Simple and fast</h1>
-                    <br />
+        {% capture feature_content %}
                     <p class="lead">
                         Focus deliberately doesn't include a lot of features, and its source code should be
                         simple enough for people to easily add features to it if they want to.
@@ -72,9 +39,8 @@
                     <p class="lead">We try to minimize input latency and maximize responsiveness. We also include relatively
                         fast project search, which should work well for reasonably sized projects.
                     </p>
-                </div>
-            </div>
-        </div>
+        {% endcapture %}
+        {% include feature-section.html id="about" title="Simple and fast" src="images/focus1.gif" linked=true content=feature_content %}
         <div class="b-divider"></div>
         <div class="container col-xl-10 col-xxl-8 px-4 py-5">
             <div class="row align-items-center g-lg-5 py-5">
@@ -91,29 +57,29 @@
                     </p>
                     <p class="lead">Custom build commands can be created for your specific project needs.</p>
                 </div>
-                <div class="col-md-10 mx-auto col-lg-5 rounded" style="background-color: #1a2831">
+                <div class="col-md-10 mx-auto col-lg-5 rounded config-example">
                     <code>
-                        <pre style="color: #d7d7d7;">
+                        <pre>
 
-<span style="color: #e67d74;">[[workspace]]</span>
+<span class="config-section">[[workspace]]</span>
 /path/to/dir1
 /path/to/dir2
 
-<span style="color: #e67d74;">[[settings]]</span>
-maximize_on_start:              <span style="color: #d699b5;">false</span>
-open_on_the_biggest_monitor:    <span style="color: #d699b5;">true</span>
-<span style="color: #79919d;">...</span>
+<span class="config-section">[[settings]]</span>
+maximize_on_start:              <span class="config-value">false</span>
+open_on_the_biggest_monitor:    <span class="config-value">true</span>
+<span class="home-muted">...</span>
 
-<span style="color: #e67d74;">[[build commands]]</span>
-build_working_dir:      <span style="color: #79919d;">build working dir for all commands</span>
-open_panel_on_build:    <span style="color: #d699b5;">true</span>
+<span class="config-section">[[build commands]]</span>
+build_working_dir:      <span class="home-muted">build working dir for all commands</span>
+open_panel_on_build:    <span class="config-value">true</span>
 error_regex:            [compiler-specific error regex]
-auto_jump_to_error:     <span style="color: #d699b5;">false</span>
+auto_jump_to_error:     <span class="config-value">false</span>
 
-<span style="color: #e0ad70;">[Debug Build And Run]</span>   <span style="color: #79919d;"># command name. Can be arbitrary</span>
+<span class="config-command">[Debug Build And Run]</span>   <span class="home-muted"># command name. Can be arbitrary</span>
 build_command:          jai main.jai
-build_working_dir:      <span style="color: #79919d;">working dir for this command only</span>
-timeout_in_seconds:     <span style="color: #d699b5;">5</span>
+build_working_dir:      <span class="home-muted">working dir for this command only</span>
+timeout_in_seconds:     <span class="config-value">5</span>
 run_command:            test.exe
              </pre>
                     </code>
@@ -123,15 +89,7 @@ run_command:            test.exe
 
         <div class="b-divider"></div>
 
-        <div id="development" class="container-lg px-4 py-5">
-            <div class="row flex-lg align-items-center g-5 py-5">
-                <div class="col-10 col-sm-8 col-lg-6">
-                    <img src="images/github.png" class="d-block mx-lg-auto img-fluid shadow-lg"
-                        alt="Focus Editor Screenshot" width="700" height="500" loading="lazy">
-                </div>
-                <div class="col-lg-6">
-                    <h1 class="display-6">Development and Community</h1>
-                    <br />
+        {% capture feature_content %}
                     <p class="lead">
                         Focus is written in the Jai programming language developed by <a href="https://en.wikipedia.org/wiki/Jonathan_Blow">Jonathan Blow</a>.
                         The editor is open-source and is currently in active development.
@@ -139,14 +97,11 @@ run_command:            test.exe
                     <p class="lead">
                         We gratefully welcome contributions, however you have to have access to Jai, which is currently in closed beta. Please read the <a href="https://github.com/focus-editor/focus/blob/main/CONTRIBUTING.md">contributing guidelines</a> before starting any significant piece of work.
                     </p>
-                </div>
-            </div>
-        </div>
+        {% endcapture %}
+        {% include feature-section.html id="development" title="Development and Community" src="images/github.png" content=feature_content %}
 
         <div class="b-divider"></div>
 
-        <div class="container-lg px-4 py-5 text-center" style="color: #79919d;">
+        <div class="container-lg px-4 py-5 text-center home-muted">
             Website design by <a href="https://github.com/maxamundsen">Max Amundsen</a>
         </div>
-    </body>
-</html>

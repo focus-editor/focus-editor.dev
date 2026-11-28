@@ -1,0 +1,12 @@
+        <div id="{{ include.id }}" class="container-lg px-4 py-5">
+            <div class="row flex-lg align-items-center g-5 py-5">
+                <div class="col-10 col-sm-8 col-lg-6">
+                    {% include screenshot.html src=include.src linked=include.linked %}
+                </div>
+                <div class="col-lg-6">
+                    <h1 class="display-6">{{ include.title }}</h1>
+                    <br />
+{{ include.content }}
+                </div>
+            </div>
+        </div>

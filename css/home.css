@@ -1,0 +1,43 @@
+body {
+    background-color: #18262FFF;
+}
+
+a {
+    color: #33CCCCAA;
+    text-decoration: none;
+}
+
+::selection {
+    background: #1C4449FF;
+}
+
+.beta-label {
+    font-size: 18px;
+    position: relative;
+    top: -40px;
+    color: #79919d;
+}
+
+.home-muted {
+    color: #79919d;
+}
+
+.config-example {
+    background-color: #1a2831;
+}
+
+.config-example pre {
+    color: #d7d7d7;
+}
+
+.config-section {
+    color: #e67d74;
+}
+
+.config-value {
+    color: #d699b5;
+}
+
+.config-command {
+    color: #e0ad70;
+}
