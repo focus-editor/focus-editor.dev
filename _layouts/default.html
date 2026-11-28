@@ -1,3 +1,4 @@
+{% assign css_version = site.time | date: "%s" -%}
 <!DOCTYPE html>
 <html data-bs-theme="dark">
     <head>
@@ -5,10 +6,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="color-scheme" content="dark">
         <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-        <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css">
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css?v={{ css_version }}">
+        <link rel="stylesheet" href="css/style.css?v={{ css_version }}">
         {% if page.stylesheet -%}
-        <link rel="stylesheet" href="{{ page.stylesheet }}">
+        <link rel="stylesheet" href="{{ page.stylesheet }}?v={{ css_version }}">
         {% endif -%}
     </head>
     <body>
