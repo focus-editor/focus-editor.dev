@@ -42,6 +42,12 @@ body, header {
     color: #33CCCCAA
 }
 
+.nav-link[target="_blank"]::after {
+    content: " \2197\FE0E";
+    font-size: 0.75em;
+    opacity: 0.7;
+}
+
 .side-nav {
     border-left: 1px solid var(--bs-border-color);
     padding-left: 10px;
