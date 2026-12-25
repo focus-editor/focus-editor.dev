@@ -94,6 +94,12 @@ body, header {
     color: #eeeeee;
 }
 
+.nav-link[target="_blank"]::after {
+    content: " \2197\FE0E";
+    font-size: 0.75em;
+    opacity: 0.7;
+}
+
 a {
     color: #33CCCCAA;
     text-decoration: none;
